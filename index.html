@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEL 220კვ/110კვ კომპლექსური ქვესადგურის სიმულატორი</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>⚡ SEL რელეების კვანძური ქვესადგურის სიმულატორი (220კვ / 110კვ)</h1>
+    <p style="margin-top:0; color: #a6adc8; text-align: center;">არქიტექტურა: 220კვ ავტოტრანსფორმატორები (AT), 110კვ ტრანსფორმატორები (T) და მრავალფუნქციური SEL დაცვები</p>
+
+    <div class="container">
+        
+        <div class="main-panel">
+            <h3>🌐 ქვესადგურის ტოპოლოგია და მიკროპროცესორული რელეები</h3>
+            
+            <div class="grid-visualization" id="grid">
+                <div class="line active" id="line-t1"></div>
+                <div class="line active" id="line-t2"></div>
+                <div class="line active" id="line-userA"></div>
+                <div class="line active" id="line-userB"></div>
+                <div class="line active" id="line-userC"></div>
+                <div class="line active" id="line-userD"></div>
+                
+                <div class="spark" id="faultSpark">⚡</div>
+
+                <div class="node" id="node-gen">
+                    <div class="node-icon">🏭</div>
+                    <div class="node-title">სისტემური სალტე</div>
+                    <div class="node-spec">U_nom = 220 კვ</div>
+                </div>
+
+                <div class="sub-sector" style="top: 15px; left: 24%;">
+                    <div class="node" id="node-t1">
+                        <div class="node-icon">🌀</div>
+                        <div class="node-title">ავტოტრანსფ. AT-1</div>
+                        <div class="node-spec" style="color:#fab387;">220/110 კვ</div>
+                        <div class="relay-box-sel">SEL-487E (87AT)</div>
+                    </div>
+
+                    <div class="node" id="node-trans1" style="width: 130px;">
+                        <div class="node-icon">⚡</div>
+                        <div class="node-title">ტრანსფ. T-1</div>
+                        <div class="node-spec" style="color:#f9e2af;">110/10 კვ</div>
+                        <div class="relay-box-sel" style="border-color:#f9e2af; color:#f9e2af;">SEL-487E (87T)</div>
+                    </div>
+
+                    <div class="users-column">
+                        <div class="node" id="node-userA">
+                            <div class="node-icon">🛣️</div>
+                            <div class="node-title">ეგხ "მაგისტრალი ა"</div>
+                            <div class="node-spec" style="color:#cba6f7;">ძაბვა: 110 კვ</div>
+                            <div class="relay-box-sel">SEL-311L (21/87L)</div>
+                            <div class="node-spec" id="statusA">ჩართულია</div>
+                        </div>
+                        <div class="node" id="node-userB">
+                            <div class="node-icon">🏙️</div>
+                            <div class="node-title">ქალაქის ფიდერი</div>
+                            <div class="node-spec" style="color:#cba6f7;">ძაბვა: 10 კვ</div>
+                            <div class="relay-box-sel">SEL-351A (50/51)</div>
+                            <div class="node-spec" id="statusB">ჩართულია</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-sector" style="bottom: 15px; left: 24%;">
+                    <div class="node" id="node-t2">
+                        <div class="node-icon">🌀</div>
+                        <div class="node-title">ავტოტრანსფ. AT-2</div>
+                        <div class="node-spec" style="color:#fab387;">220/110 კვ</div>
+                        <div class="relay-box-sel">SEL-487E (87AT)</div>
+                    </div>
+
+                    <div class="node" id="node-trans2" style="width: 130px;">
+                        <div class="node-icon">⚡</div>
+                        <div class="node-title">ტრანსფ. T-2</div>
+                        <div class="node-spec" style="color:#f9e2af;">110/35/6 კვ</div>
+                        <div class="relay-box-sel" style="border-color:#f9e2af; color:#f9e2af;">SEL-487E (87T)</div>
+                    </div>
+
+                    <div class="users-column">
+                        <div class="node" id="node-userC">
+                            <div class="node-icon">🏭</div>
+                            <div class="node-title">ქარხნის ხაზი</div>
+                            <div class="node-spec" style="color:#cba6f7;">ძაბვა: 35 კვ</div>
+                            <div class="relay-box-sel">SEL-421 (21)</div>
+                            <div class="node-spec" id="statusC">ჩართულია</div>
+                        </div>
+                        <div class="node" id="node-userD">
+                            <div class="node-icon">⚙️</div>
+                            <div class="node-title">მძლავრი ასინქ. ძრავა</div>
+                            <div class="node-spec" style="color:#cba6f7;">ძაბვა: 6 კვ</div>
+                            <div class="relay-box-sel">SEL-701 (Motor)</div>
+                            <div class="node-spec" id="statusD">ჩართულია</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3>📊 SCADA რეალურ დროში მონიტორინგი</h3>
+            <div class="scada-screen">
+                <div class="metric">მიმდინარე დატვირთვა: <span id="currentVal">910 A</span></div>
+                <div class="metric">სისტემური ძაბვა: <span id="voltageVal">220.0 კვ</span></div>
+                <div class="metric">ავარიამდელი დენი (I_pre-fault): <span id="preFaultCurrentVal" style="color:var(--accent-color)">-</span></div>
+                <div class="metric">ქვესადგურის სტატუსი: <span id="modeVal" style="color:var(--success)">ნორმალური რეჟიმი</span></div>
+                <div class="metric">მოქმედი SEL მოწყობილობა: <span id="activeProtection" style="color:var(--accent-color)">-</span></div>
+                <div class="metric">ავარიული დენის პიკი (I_fault): <span id="faultCurrentVal" style="color:var(--danger)">0 A</span></div>
+                <div class="metric">გათიშვის სიჩქარე (Trip): <span id="tripTimeVal">0.00 წმ</span></div>
+            </div>
+
+            <h3>💥 სადიაგნოსტიკო ავარიული რეჟიმები და ტესტირება</h3>
+            <div class="controls">
+                <button class="btn-fault" onclick="triggerSubFault('diff_at1', 'SEL-487E (87AT)', 'AT1')">🌀 AT-1 შიდა მ.შ. (220კვ დიფერენციალური)</button>
+                <button class="btn-fault" onclick="triggerSubFault('diff_t1', 'SEL-487E (87T)', 'T1')">⚡ ტრანსფორმატორ T-1-ის შიდა მ.შ. (110კვ/10კვ)</button>
+                <button class="btn-fault" onclick="triggerSubFault('distance_a', 'SEL-311L', 'A')">🛣️ მ.შ. 110კვ ტრანზიტულ ხაზზე (SEL-311L - ANSI 21)</button>
+                <button class="btn-fault" onclick="triggerSubFault('overcurrent_b', 'SEL-351A', 'B')">🏙️ T-1-დან გამომავალი 10კვ ფიდერის ზედმეტი დენი</button>
+                <button class="btn-fault" onclick="triggerSubFault('diff_t2', 'SEL-487E (87T)', 'T2')">⚡ ტრანსფორმატორ T-2-ის შიდა მ.შ. (110კვ/35კვ)</button>
+                <button class="btn-fault" onclick="triggerSubFault('distance_c', 'SEL-421', 'C')">🏭 T-2-ის 35კვ ეგხ-ს I ზონის ავარია (SEL-421)</button>
+                <button class="btn-fault" onclick="triggerSubFault('motor_overload', 'SEL-701', 'D')">⚙️ 6კვ საწარმოო ძრავის გაჭედვა (SEL-701 Relay)</button>
+                <button class="btn-fault" onclick="triggerSubFault('ground_b', 'SEL-351S', 'B')">🌱 10კვ ქსელის მიწაზე შერთვა 3I0 (SEL-351S)</button>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <button class="btn-reset" onclick="resetSystem()">🔄 სისტემის სრული აღდგენა (Reset)</button>
+            
+            <hr style="border: 0; border-top: 1px solid #45475a; margin: 10px 0;">
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;">📜 მოვლენათა ჟურნალი (SEL Event Log)</h3>
+                <button class="btn-clear" onclick="clearLogs()">🗑️ გაწმენდა</button>
+            </div>
+            
+            <div class="log-container" id="logs">
+                <div class="log-entry log-success">[სისტემა] 220კვ/110კვ მატრიცა აქტიურია. ტრანსფორმატორების SEL დაცვები მზადყოფნაშია.</div>
+            </div>
+
+            <div class="author-signature">
+                <span>👨‍🔬 ავტორი: ბორის ჯინჭველეიშვილი</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
